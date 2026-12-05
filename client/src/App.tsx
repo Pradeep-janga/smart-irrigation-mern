@@ -11,7 +11,7 @@ import {
 } from "recharts";
 
 
-const API = 'http://localhost:5000/api'
+const API = 'https://smart-irrigation-mern.onrender.com/api'
 
 type Reading = {
   _id?: string
