@@ -35,6 +35,7 @@ router.get('/', async (req, res, next) => {
   } catch (err) { next(err) }
 })
 
+// Manual pump toggle
 router.post('/pump/toggle', (req, res) => {
   if (irrigationMode === 'auto') {
     return res.status(403).json({
@@ -47,7 +48,15 @@ router.post('/pump/toggle', (req, res) => {
 
   res.json({
     pumpOn: demoPumpOn,
-    message: 'Demo pump state changed. No physical pump command was sent.'
+    message: 'Pump command updated. ESP32 can now read the desired state.'
+  })
+})
+
+// ESP32 pump status endpoint
+router.get('/pump/status', (req, res) => {
+  res.json({
+    pumpOn: demoPumpOn,
+    irrigationMode
   })
 })
 router.post('/irrigation/mode', (req, res) => {
